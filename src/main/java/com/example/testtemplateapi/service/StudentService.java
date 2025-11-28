@@ -11,21 +11,21 @@ import java.util.Map;
 @Service
 public class StudentService {
     @Autowired
-    private static RestTemplate restTemplate;
+    private RestTemplate restTemplate;
 
-    public Map<String, Student> getAll() {
-        var url ="https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students.json";
-        var students = restTemplate.getForObject(url, StudentMap.class);
-        return students == null ? students : new HashMap<>();
+    public Map<String, Student> getAllStudents() {
+        var url = "https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students.json";
+        var students = restTemplate.getForObject(url, Map.class);
+        return students != null ? students : new HashMap<>();
     }
 
-    public Student getByKey(String key) {
-        var url ="https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
+    public Student getStudentByKey(String key) {
+        var url = "https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
         return restTemplate.getForObject(url, Student.class);
     }
 
-    public String create(Student student) {
-        var url ="https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students.json";
+    public String createStudents(Student student) {
+        var url = "https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students.json";
         var response = restTemplate.postForObject(url, student, Map.class);
         if (response != null && response.containsKey("name")) {
             return response.get("name").toString();
@@ -33,13 +33,13 @@ public class StudentService {
         return null;
     }
 
-    public void update(Student student, String key) {
-        var url ="https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
+    public void updateStudent(Student student, String key) {
+        var url = "https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
         restTemplate.put(url, student);
     }
 
-    public void delete(String key) {
-        var url ="https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
+    public void deleteStudent(String key) {
+        var url = "https://realtimedb-1d0ee-default-rtdb.asia-southeast1.firebasedatabase.app/students/" + key + ".json";
         restTemplate.delete(url);
     }
 }
